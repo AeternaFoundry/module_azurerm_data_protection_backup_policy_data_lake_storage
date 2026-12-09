@@ -19,5 +19,14 @@ resource "azurerm_data_protection_backup_policy_data_lake_storage" "data_protect
       weeks_of_month         = retention_rule.value.weeks_of_month
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
