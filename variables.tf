@@ -65,7 +65,7 @@ EOT
         v.retention_rule == null || alltrue([for item in v.retention_rule : (item.absolute_criteria == null || (contains(["AllBackup", "FirstOfDay", "FirstOfMonth", "FirstOfWeek", "FirstOfYear"], item.absolute_criteria)))])
       )
     ])
-    error_message = "must be one of: AllBackup, FirstOfDay, FirstOfMonth, FirstOfWeek, FirstOfYear"
+    error_message = "must be one of: \"AllBackup\", \"FirstOfDay\", \"FirstOfMonth\", \"FirstOfWeek\", \"FirstOfYear\""
   }
   validation {
     condition = alltrue([
@@ -73,7 +73,7 @@ EOT
         v.retention_rule == null || alltrue([for item in v.retention_rule : (item.days_of_week == null || (alltrue([for x in item.days_of_week : contains(["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"], x)])))])
       )
     ])
-    error_message = "must be one of: Friday, Monday, Saturday, Sunday, Thursday, Tuesday, Wednesday"
+    error_message = "must be one of: \"Friday\", \"Monday\", \"Saturday\", \"Sunday\", \"Thursday\", \"Tuesday\", \"Wednesday\""
   }
   validation {
     condition = alltrue([
@@ -81,7 +81,7 @@ EOT
         v.retention_rule == null || alltrue([for item in v.retention_rule : (item.months_of_year == null || (alltrue([for x in item.months_of_year : contains(["April", "August", "December", "February", "January", "July", "June", "March", "May", "November", "October", "September"], x)])))])
       )
     ])
-    error_message = "must be one of: April, August, December, February, January, July, June, March, May, November, October, September"
+    error_message = "must be one of: \"April\", \"August\", \"December\", \"February\", \"January\", \"July\", \"June\", \"March\", \"May\", \"November\", \"October\", \"September\""
   }
   validation {
     condition = alltrue([
@@ -89,7 +89,7 @@ EOT
         v.retention_rule == null || alltrue([for item in v.retention_rule : (item.weeks_of_month == null || (alltrue([for x in item.weeks_of_month : contains(["First", "Fourth", "Last", "Second", "Third"], x)])))])
       )
     ])
-    error_message = "must be one of: First, Fourth, Last, Second, Third"
+    error_message = "must be one of: \"First\", \"Fourth\", \"Last\", \"Second\", \"Third\""
   }
   # Note: 13 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
